@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spider Web Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="nebula-glow"></div>
+<div class="stars"></div>
+<div class="stars2"></div>
+<span class="shooting-star"></span>
+<span class="shooting-star"></span>
+<span class="shooting-star"></span>
+
+<!-- crawling glowing spider — signature element -->
+<svg id="crawl-spider" class="crawl-spider" width="46" height="46" viewBox="0 0 46 46" style="transition:left 1.8s ease-in-out, top 1.8s ease-in-out;">
+  <g fill="none" stroke="var(--nc)" stroke-width="2" stroke-linecap="round">
+    <line x1="23" y1="23" x2="8" y2="10"/>
+    <line x1="23" y1="23" x2="6" y2="20"/>
+    <line x1="23" y1="23" x2="8" y2="34"/>
+    <line x1="23" y1="23" x2="14" y2="42"/>
+    <line x1="23" y1="23" x2="38" y2="10"/>
+    <line x1="23" y1="23" x2="40" y2="20"/>
+    <line x1="23" y1="23" x2="38" y2="34"/>
+    <line x1="23" y1="23" x2="32" y2="42"/>
+  </g>
+  <ellipse cx="23" cy="23" rx="9" ry="7" fill="var(--nc)"/>
+  <circle cx="23" cy="14" r="5" fill="var(--nc)"/>
+</svg>
+
+<nav id="navbar">
+  <div class="brand"><span class="dot"></span>Spider Web Guide</div>
+  <div id="navlinks">
+    <button class="nav-btn" data-nav="home" onclick="showPage('home')">Web</button>
+    <button class="nav-btn" data-nav="profile" onclick="showPage('profile')">Profile</button>
+    <button class="nav-btn" data-nav="faq" onclick="showPage('faq')">FAQ</button>
+    <button class="nav-btn" data-nav="fees" onclick="showPage('fees')">Fees</button>
+    <button class="nav-btn" data-nav="departments" onclick="showPage('departments')">Departments</button>
+    <button class="nav-btn" data-nav="firstaid" onclick="showPage('firstaid')">First Aid</button>
+    <button class="nav-btn logout" onclick="logout()">Logout</button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- LOGIN GATE -->
+  <section class="page active" id="page-login">
+    <div class="auth-wrap">
+      <div class="logo-mark">🕸 SPIDER WEB GUIDE</div>
+      <div class="logo-sub">FIND YOUR THREAD ACROSS CAMPUS</div>
+      <div class="glass auth-card">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="login" onclick="switchTab('login')">Login</button>
+          <button class="tab-btn" data-tab="register" onclick="switchTab('register')">Register</button>
+        </div>
+
+        <form class="auth-form" id="form-login" onsubmit="mockLogin(event)">
+          <div class="field"><label>College Email</label><input type="email" required placeholder="you@college.edu"></div>
+          <div class="field"><label>Password</label><input type="password" required placeholder="••••••••"></div>
+          <button class="btn-glow" type="submit">Enter the web</button>
+        </form>
+
+        <form class="auth-form hidden" id="form-register" onsubmit="mockLogin(event)">
+          <div class="field"><label>Full Name</label><input type="text" required placeholder="Your name"></div>
+          <div class="field"><label>College Email</label><input type="email" required placeholder="you@college.edu"></div>
+          <div class="field"><label>Department</label>
+            <select required>
+              <option value="">Select department</option>
+              <option>Computer Science</option>
+              <option>Electronics</option>
+              <option>Mechanical</option>
+              <option>Civil</option>
+            </select>
+          </div>
+          <div class="field"><label>Password</label><input type="password" required placeholder="••••••••"></div>
+          <button class="btn-glow" type="submit">Enter the web</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOME / THE WEB -->
+  <section class="page" id="page-home">
+    <div class="web-hero">
+      <div class="eyebrow">The Web</div>
+      <h1>Every thread leads somewhere.<br>Pick yours.</h1>
+      <p class="hint">hover a node to preview it, click to swing into that thread</p>
+    </div>
+    <div class="web-stage">
+      <svg id="web-svg" class="web-svg" viewBox="0 0 600 600">
+        <defs>
+          <radialGradient id="coreGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff"/>
+            <stop offset="40%" stop-color="#8a5cff"/>
+            <stop offset="100%" stop-color="#2a1458"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+  </section>
+
+  <!-- STRAND -->
+  <section class="page" id="page-strand">
+    <button class="strand-back" onclick="showPage('home')">← back to the web</button>
+    <div class="strand-head">
+      <div class="strand-badge" id="strand-badge">T</div>
+      <div>
+        <h2 id="strand-title">Technology</h2>
+        <p class="eyebrow" id="strand-tagline">Build & break things</p>
+      </div>
+    </div>
+
+    <div class="strand-grid">
+      <div class="glass mentor-box">
+        <div class="mentor-title">AI MENTOR · <span id="mentor-name">ARIA</span></div>
+        <div class="mentor-log" id="mentor-log"></div>
+        <form class="mentor-input" onsubmit="sendMentorMsg(event)">
+          <input type="text" id="mentor-input-field" placeholder="Ask your mentor...">
+          <button type="submit">Send</button>
+        </form>
+      </div>
+
+      <div class="side-col">
+        <div class="glass event-card">
+          <div class="mentor-title">UPCOMING EVENTS</div>
+          <div id="strand-events"></div>
+          <button class="join-btn" id="join-btn">Join this thread</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">Clubs</div>
+    <div class="card-grid" id="strand-clubs"></div>
+
+    <div class="section-label">Faculty Coordinators</div>
+    <div class="card-grid" id="strand-faculty"></div>
+  </section>
+
+  <!-- PROFILE -->
+  <section class="page" id="page-profile">
+    <div class="eyebrow">Profile</div>
+    <div class="profile-head">
+      <div class="avatar">YOU</div>
+      <div>
+        <h2>Your Name</h2>
+        <p style="color:var(--muted);font-size:.88rem;">First Year · Department not set yet · Following: none yet</p>
+      </div>
+    </div>
+    <div class="stat-row">
+      <div class="glass stat-card"><div class="stat-num">0</div><div class="stat-lbl">Threads Following</div></div>
+      <div class="glass stat-card"><div class="stat-num">0</div><div class="stat-lbl">New Connections</div></div>
+      <div class="glass stat-card"><div class="stat-num">0/5</div><div class="stat-lbl">Orientation Steps</div></div>
+    </div>
+    <div class="section-label">Milestones</div>
+    <div class="glass empty-box">You haven't done anything yet — and that's perfectly okay.</div>
+    <div class="section-label">Connections</div>
+    <div class="glass empty-box">No connections yet. Join a thread to start meeting people.</div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="page" id="page-faq">
+    <div class="eyebrow">FAQ</div>
+    <h2 style="margin:8px 0 20px;">Frequently asked questions</h2>
+    <div class="glass" style="padding:8px 20px;" id="faq-list"></div>
+  </section>
+
+  <!-- FEES -->
+  <section class="page" id="page-fees">
+    <div class="eyebrow">Fees</div>
+    <h2 style="margin:8px 0 20px;">Fee structure</h2>
+    <div class="fee-tabs">
+      <button class="tab-btn fee-tab-btn active" data-fee="day" onclick="switchFeeTab('day')">Day Scholar</button>
+      <button class="tab-btn fee-tab-btn" data-fee="hostel" onclick="switchFeeTab('hostel')">Hosteller</button>
+    </div>
+    <div class="glass" style="padding:20px;">
+      <table class="fee-table">
+        <thead><tr><th>Item</th><th>Amount</th></tr></thead>
+        <tbody id="fee-rows"></tbody>
+      </table>
+      <button class="pay-btn" onclick="payNow()">Pay now</button>
+    </div>
+  </section>
+
+  <!-- DEPARTMENTS -->
+  <section class="page" id="page-departments">
+    <div class="eyebrow">Departments</div>
+    <div id="dept-grid-wrap">
+      <h2 style="margin:8px 0 20px;">Choose a department</h2>
+      <div class="card-grid" id="dept-grid"></div>
+    </div>
+    <div id="dept-detail-wrap" style="display:none;">
+      <button class="dept-back" onclick="backToDeptGrid()">← back to departments</button>
+      <h2 id="dept-detail-title"></h2>
+      <p class="eyebrow" id="dept-detail-loc" style="margin:6px 0 20px;"></p>
+      <div class="fac-grid" id="dept-faculty-grid"></div>
+    </div>
+  </section>
+
+  <!-- FIRST AID -->
+  <section class="page" id="page-firstaid">
+    <div class="eyebrow">First Aid</div>
+    <h2 style="margin:8px 0 20px;">Emergency contacts</h2>
+    <div class="aid-grid">
+      <div class="glass aid-card"><h4>Campus Health Centre</h4><p style="color:var(--muted);font-size:.85rem;">Block C, Ground Floor · Open 8am–8pm · Ext: 1090</p></div>
+      <div class="glass aid-card"><h4>Emergency Ambulance</h4><p style="color:var(--muted);font-size:.85rem;">Campus Security: 1919 · National Ambulance: 108</p></div>
+      <div class="glass aid-card"><h4>Counselling Support</h4><p style="color:var(--muted);font-size:.85rem;">Student Wellness Office, Block A, Room 12</p></div>
+    </div>
+    <div class="section-label">Quick guide</div>
+    <div class="glass" style="padding:20px;">
+      <ol class="guide-list">
+        <li>Minor cuts or scrapes — clean with water, apply antiseptic, visit Health Centre for dressing if needed.</li>
+        <li>Fainting or dizziness — help the person sit or lie down, loosen tight clothing, inform the nearest faculty or security desk.</li>
+        <li>Suspected fracture or serious injury — don't move the person, call Campus Security (1919) or Ambulance (108) immediately.</li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<div id="modal-overlay">
+  <div class="glass modal-box" id="modal-content"></div>
+</div>
+
+<div id="toast"></div>
+
+<footer>SPIDER WEB GUIDE — orientation demo · React.js · Node.js · Express.js · MySQL ready</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
