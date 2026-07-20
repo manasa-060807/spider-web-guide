@@ -1,7 +1,7 @@
 {
-  "name": "spider-web-guide",
+  "name": "spider-web-verse",
   "version": "1.0.0",
-  "description": "Spider Web Guide — college orientation site (Express + MySQL backend, HTML/CSS/JS frontend)",
+  "description": "Spider Web Verse — immersive AI freshers portal (Express + MySQL backend)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Spider Web Guide</title>
+<title>Spider Web Verse — Freshers Portal</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,24 +15,20 @@
 <span class="shooting-star"></span>
 <span class="shooting-star"></span>
 
-<!-- crawling glowing spider — signature element -->
-<svg id="crawl-spider" class="crawl-spider" width="46" height="46" viewBox="0 0 46 46" style="transition:left 1.8s ease-in-out, top 1.8s ease-in-out;">
-  <g fill="none" stroke="var(--nc)" stroke-width="2" stroke-linecap="round">
-    <line x1="23" y1="23" x2="8" y2="10"/>
-    <line x1="23" y1="23" x2="6" y2="20"/>
-    <line x1="23" y1="23" x2="8" y2="34"/>
-    <line x1="23" y1="23" x2="14" y2="42"/>
-    <line x1="23" y1="23" x2="38" y2="10"/>
-    <line x1="23" y1="23" x2="40" y2="20"/>
-    <line x1="23" y1="23" x2="38" y2="34"/>
-    <line x1="23" y1="23" x2="32" y2="42"/>
-  </g>
-  <ellipse cx="23" cy="23" rx="9" ry="7" fill="var(--nc)"/>
-  <circle cx="23" cy="14" r="5" fill="var(--nc)"/>
-</svg>
+<!-- glowing spider — signature cursor -->
+<div id="spider-cursor" class="spider-cursor" aria-hidden="true">
+  <svg viewBox="0 0 64 64" role="presentation">
+    <g class="spider-legs" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+      <path d="M28 31 12 17 5 20M28 34 8 31 3 36M28 38 10 47 6 54M29 42 19 57 13 59M36 31 52 17 59 20M36 34 56 31 61 36M36 38 54 47 58 54M35 42 45 57 51 59"/>
+    </g>
+    <ellipse cx="32" cy="38" rx="10" ry="12" fill="currentColor"/>
+    <circle cx="32" cy="23" r="8" fill="currentColor"/>
+    <circle cx="29" cy="21" r="1.5" fill="#06040f"/><circle cx="35" cy="21" r="1.5" fill="#06040f"/>
+  </svg>
+</div>
 
 <nav id="navbar">
-  <div class="brand"><span class="dot"></span>Spider Web Guide</div>
+  <div class="brand"><span class="dot"></span>Spider Web Verse</div>
   <div id="navlinks">
     <button class="nav-btn" data-nav="home" onclick="showPage('home')">Web</button>
     <button class="nav-btn" data-nav="profile" onclick="showPage('profile')">Profile</button>
@@ -49,8 +45,8 @@
   <!-- LOGIN GATE -->
   <section class="page active" id="page-login">
     <div class="auth-wrap">
-      <div class="logo-mark">🕸 SPIDER WEB GUIDE</div>
-      <div class="logo-sub">FIND YOUR THREAD ACROSS CAMPUS</div>
+      <div class="logo-mark">🕸 SPIDER WEB VERSE</div>
+      <div class="logo-sub">YOUR FIRST STEP INTO THE MULTIVERSE</div>
       <div class="glass auth-card">
         <div class="tabs">
           <button class="tab-btn active" data-tab="login" onclick="switchTab('login')">Login</button>
@@ -84,10 +80,47 @@
 
   <!-- HOME / THE WEB -->
   <section class="page" id="page-home">
-    <div class="web-hero">
-      <div class="eyebrow">The Web</div>
-      <h1>Every thread leads somewhere.<br>Pick yours.</h1>
-      <p class="hint">hover a node to preview it, click to swing into that thread</p>
+    <div class="verse-hero">
+      <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+      <div class="eyebrow">Freshers portal · orientation reimagined</div>
+      <h1>SPIDER <span>WEB</span> VERSE</h1>
+      <p>Every thread leads to a different future. Choose yours.</p>
+      <button class="enter-web" onclick="scrollToWeb()"><span>Enter the Web</span><i>↓</i></button>
+      <div class="hero-meta"><span>01 / Begin at the centre</span><span>AI-Powered guidance</span></div>
+    </div>
+
+    <section class="poster-section reveal">
+      <div class="poster-copy">
+        <div class="eyebrow">Your opening scene</div>
+        <h2>Your college story<br>starts in <em>your</em> universe.</h2>
+        <p>Meet the people, places and possibilities that will shape your first year — all mapped by your AI guide.</p>
+        <button class="poster-button" onclick="generatePoster()">✦ Generate My Poster</button>
+      </div>
+      <div class="welcome-poster" aria-label="Spider Web Verse welcome poster">
+        <span class="poster-kicker">THE FRESHERS EDITION</span>
+        <strong>SPIDER<br>WEB<br><i>VERSE</i></strong>
+        <span class="poster-foot">SIX FUTURES. ONE BEGINNING.</span>
+      </div>
+    </section>
+
+    <section class="story-section reveal">
+      <div class="story-intro"><div class="eyebrow">Why the web exists</div><h2>One campus.<br>Infinite ways to belong.</h2></div>
+      <div class="story-timeline">
+        <article><b>01</b><p>The web begins at the centre — with you, your curiosity and the first choice you make.</p></article>
+        <article><b>02</b><p>Each thread is a different future: a new circle, challenge and direction to explore.</p></article>
+        <article><b>03</b><p>Gemini stays beside you, turning campus questions into your next confident move.</p></article>
+      </div>
+    </section>
+
+    <section class="universe-section reveal">
+      <div class="section-top"><div><div class="eyebrow">Six dimensions to discover</div><h2>Choose a universe</h2></div><p>Hover to preview. Click to enter.</p></div>
+      <div id="universe-grid" class="universe-grid"></div>
+    </section>
+
+    <div class="web-hero" id="the-web">
+      <div class="eyebrow">The living web</div>
+      <h2>Start from the centre.<br>Follow what pulls you in.</h2>
+      <p class="hint">hover a node to preview it, click a thread and let the spider lead you there</p>
     </div>
     <div class="web-stage">
       <svg id="web-svg" class="web-svg" viewBox="0 0 600 600">
@@ -100,6 +133,26 @@
         </defs>
       </svg>
     </div>
+
+    <section class="guidance-section reveal">
+      <div class="eyebrow">The web works with you</div><h2>Built for the first days<br>that shape everything.</h2>
+      <div class="guidance-grid">
+        <article><span>✦</span><h3>AI Guidance</h3><p>A mentor that knows your thread, answers questions and keeps you moving.</p></article>
+        <article><span>⌘</span><h3>Campus Compass</h3><p>Clubs, faculty, events, fees and registration — connected in one flow.</p></article>
+        <article><span>∞</span><h3>Personal Journey</h3><p>Your choices turn a giant campus into a story that feels distinctly yours.</p></article>
+      </div>
+    </section>
+
+    <section class="mentors-section reveal">
+      <div class="section-top"><div><div class="eyebrow">Meet your guides</div><h2>The AI mentor collective</h2></div><p>Every universe has a voice.</p></div>
+      <div id="mentor-showcase" class="mentor-showcase"></div>
+    </section>
+
+    <section class="feature-flow reveal">
+      <div class="eyebrow">Your opening sequence</div><h2>Designed to turn uncertainty<br>into momentum.</h2>
+      <div class="journey-line"><span>Login</span><i>↓</i><span>Choose Thread</span><i>↓</i><span>Meet Mentor</span><i>↓</i><span>Discover Clubs</span><i>↓</i><span>Faculty & Events</span><i>↓</i><span>Register</span><i>↓</i><span>Generate Poster</span></div>
+      <div class="feature-tags"><span>Gemini AI</span><span>Personal recommendations</span><span>SQL database</span><span>Interactive web navigation</span><span>Responsive by design</span><span>Journey timeline</span></div>
+    </section>
   </section>
 
   <!-- STRAND -->
@@ -226,7 +279,12 @@
 
 <div id="toast"></div>
 
-<footer>SPIDER WEB GUIDE — orientation demo · React.js · Node.js · Express.js · MySQL ready</footer>
+<footer>
+  <div class="footer-brand">SPIDER WEB VERSE</div>
+  <p>Built by <strong>Team Beyond Binary</strong> · Sara Begum M · Manasa P</p>
+  
+  <div class="footer-links"><a href="https://github.com" target="_blank" rel="noopener">GitHub</a><a href="mailto:hello@spiderwebverse.edu">Contact</a></div>
+</footer>
 
 <script src="script.js"></script>
 </body>

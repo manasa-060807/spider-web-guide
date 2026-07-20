@@ -12,7 +12,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
-app.use(express.static(path.join(__dirname, '..', 'frontend')));
+app.use(express.static(path.join(__dirname, '..', 'docs')));
 
 // ---- MySQL pool (optional — app runs fine without it for the demo UI) ----
 let pool;
@@ -62,5 +62,5 @@ app.post('/api/login', async (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Spider Web Guide running at http://localhost:${PORT}`);
+  console.log(`Spider Web Verse running at http://localhost:${PORT}`);
 });

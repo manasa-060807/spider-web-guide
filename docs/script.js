@@ -1,5 +1,5 @@
 /* ============================================================
-   SPIDER WEB GUIDE — app logic (vanilla JS, no framework)
+   SPIDER WEB VERSE — app logic (vanilla JS, no framework)
    Mirrors the original single-page mock spec exactly:
    loggedIn gate, showPage router, runtime-built content.
    ============================================================ */
@@ -192,6 +192,7 @@ function showPage(id){
     b.classList.toggle('active', b.dataset.nav===id);
   });
   window.scrollTo({top:0, behavior:'smooth'});
+  if(id==='home') requestAnimationFrame(initHomeMotion);
 }
 
 function showToast(msg){
@@ -263,7 +264,7 @@ function buildWeb(){
     const g = document.createElementNS(svgns,'g');
     g.setAttribute('class','node-glow');
     g.style.color = s.hex;
-    g.addEventListener('click', ()=>openStrand(key));
+    g.addEventListener('click', (event)=>crawlToThread(event, key));
     g.addEventListener('mouseenter', ()=>showToast(s.tagline));
 
     const circ = document.createElementNS(svgns,'circle');
@@ -324,6 +325,42 @@ function openStrand(key){
 
   document.getElementById('join-btn').onclick = ()=>showToast(`Joined the ${s.name} thread!`);
   showPage('strand');
+}
+
+function scrollToWeb(){
+  document.getElementById('the-web').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function generatePoster(){
+  showToast('Poster studio is ready — connect Nano Banana to generate your personalized verse.');
+}
+
+function buildVerseShowcase(){
+  const universeGrid = document.getElementById('universe-grid');
+  const mentorShowcase = document.getElementById('mentor-showcase');
+  if(!universeGrid || !mentorShowcase) return;
+  universeGrid.innerHTML = Object.entries(STRANDS).map(([key,s], index)=>`
+    <button class="universe-card" style="--universe:${s.hex}" data-symbol="0${index + 1}" onclick="openUniverse('${key}')">
+      <span class="mentor-chip">AI MENTOR · ${s.mentor}</span><h3>${s.name}</h3><p>${s.tagline}. Explore the people, projects and first moves waiting in this world.</p>
+    </button>`).join('');
+  mentorShowcase.innerHTML = Object.values(STRANDS).map(s=>`
+    <article class="mentor-card" style="--mentor-color:${s.hex}"><div class="mentor-avatar">${s.mentor.slice(0,1)}</div><h3>${s.mentor}</h3><small>${s.name.toUpperCase()} UNIVERSE</small><p>${s.tagline}. Your guide for the next right move.</p></article>`).join('');
+}
+
+function openUniverse(key){
+  document.getElementById('the-web').scrollIntoView({behavior:'smooth', block:'center'});
+  setTimeout(()=>openStrand(key), 450);
+}
+
+function crawlToThread(event, key){
+  const spider = document.getElementById('spider-cursor');
+  if(!spider || window.matchMedia('(max-width: 540px)').matches){ openStrand(key); return; }
+  const rect = event.currentTarget.getBoundingClientRect();
+  const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
+  spider.classList.add('is-moving');
+  spider.style.transition = 'transform .48s cubic-bezier(.16,.8,.2,1)';
+  spider.style.transform = `translate(${x - 26}px, ${y - 26}px) rotate(0deg)`;
+  setTimeout(()=>{ spider.style.transition=''; spider.classList.remove('is-moving'); openStrand(key); }, 500);
 }
 
 function sendMentorMsg(e){
@@ -417,22 +454,28 @@ function backToDeptGrid(){
   document.getElementById('dept-detail-wrap').style.display='none';
 }
 
-/* ---------------- CRAWLING SPIDER (signature element) ---------------- */
+/* ---------------- GLOWING SPIDER CURSOR (signature element) ---------------- */
 function initSpider(){
-  const spider = document.getElementById('crawl-spider');
+  const spider = document.getElementById('spider-cursor');
   if(!spider) return;
-  const path = [
-    {x:'6vw',y:'20vh'}, {x:'40vw',y:'8vh'}, {x:'85vw',y:'25vh'},
-    {x:'70vw',y:'70vh'}, {x:'20vw',y:'82vh'}, {x:'6vw',y:'20vh'}
-  ];
-  let i=0;
-  function step(){
-    const p = path[i%path.length];
-    spider.style.left = p.x; spider.style.top = p.y;
-    i++;
-  }
-  step();
-  setInterval(step, 5200);
+  let lastX=window.innerWidth/2, lastY=window.innerHeight/2, angle=0, movingTimer;
+  document.addEventListener('mousemove', event=>{
+    const dx=event.clientX-lastX, dy=event.clientY-lastY;
+    if(dx || dy) angle=Math.atan2(dy,dx)*180/Math.PI+90;
+    spider.style.transform=`translate(${event.clientX-26}px, ${event.clientY-26}px) rotate(${angle}deg)`;
+    spider.classList.add('is-moving'); clearTimeout(movingTimer);
+    movingTimer=setTimeout(()=>spider.classList.remove('is-moving'),110);
+    lastX=event.clientX; lastY=event.clientY;
+  });
+  document.addEventListener('mouseover', event=>{
+    spider.classList.toggle('is-hover', Boolean(event.target.closest('button, a, .node-glow, .web-core')));
+  });
+}
+
+function initHomeMotion(){
+  document.querySelectorAll('.reveal').forEach(el=>{
+    if(el.getBoundingClientRect().top < window.innerHeight*.92) el.classList.add('visible');
+  });
 }
 
 /* ---------------- INIT ---------------- */
@@ -440,6 +483,8 @@ document.addEventListener('DOMContentLoaded', ()=>{
   buildFaq();
   buildFees();
   buildDept();
+  buildVerseShowcase();
   initSpider();
+  window.addEventListener('scroll', initHomeMotion, {passive:true});
   showPage('login');
 });

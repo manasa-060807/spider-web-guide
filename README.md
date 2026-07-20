@@ -1,13 +1,13 @@
-# 🕸 Spider Web Guide
+# 🕸 Spider Web Verse
 
-A galaxy-themed college orientation site. Every interest area is a glowing
+A cinematic, AI-powered freshers portal. Every interest area is a glowing
 "strand" on a spider web — click the center to see your profile, click a
 node to swing into that thread (Technology, Leadership, Research,
 Creativity, Entrepreneurship, Sports).
 
 ```
-spider-web-guide/
-├── frontend/            → the actual site (open this to preview it)
+spider-web-verse/
+├── docs/                → the actual site (open this to preview it)
 │   ├── index.html
 │   ├── style.css
 │   └── script.js
@@ -32,7 +32,7 @@ spider-web-guide/
 
 **About React:** the frontend is built as a single-page vanilla JS app —
 this mirrors the exact "one DOM, `showPage()` toggles `.active`" architecture
-in the original spec, and it's what's in `frontend/`. Because the whole UI
+in the original spec, and it's what's in `docs/`. Because the whole UI
 is already componentized into small render functions (`buildWeb()`,
 `openStrand()`, `buildDept()`, `buildFaq()`, `buildFees()`), it drops into
 React function components with very little rewriting if you want to convert
@@ -42,7 +42,7 @@ that conversion as a follow-up.
 
 ## 1. Preview it right now (no install needed)
 
-Just open `frontend/index.html` in a browser. Everything — login, the web,
+Just open `docs/index.html` in a browser. Everything — login, the web,
 strands, FAQ, fees, departments, first aid — works with mock data, no
 backend required.
 
@@ -53,7 +53,7 @@ backend required.
 - MySQL 8+ (only needed if you want real persistence instead of the mock API)
 
 ```bash
-cd spider-web-guide/server
+cd spider-web-verse/server
 npm install
 cp .env.example .env        # then edit .env with your MySQL credentials
 mysql -u root -p < schema.sql
@@ -66,12 +66,12 @@ Visit `http://localhost:3000` — Express serves the frontend and the mock
 ## 3. Push it to GitHub
 
 ```bash
-cd spider-web-guide
+cd spider-web-verse
 git init
 git add .
-git commit -m "Initial commit — Spider Web Guide"
+git commit -m "Initial commit — Spider Web Verse"
 git branch -M main
-git remote add origin https://github.com/<your-username>/spider-web-guide.git
+git remote add origin https://github.com/<your-username>/spider-web-verse.git
 git push -u origin main
 ```
 
@@ -80,9 +80,9 @@ copy its URL into the `git remote add` command above.)
 
 ## 4. Deploying so it's live on a link
 
-- **Frontend only** (fastest): drag the `frontend/` folder into
+- **Frontend only** (fastest): drag the `docs/` folder into
   [Netlify Drop](https://app.netlify.com/drop), or enable **GitHub Pages**
-  on the repo (Settings → Pages → deploy from `main` / `frontend`).
+  on the repo (Settings → Pages → deploy from `main` / `docs`).
 - **Full stack**: Render, Railway, or Fly.io can run `server/` directly
   (they all support "Node + MySQL" as a one-click template) — point them at
   your GitHub repo and set the same environment variables from `.env.example`.
